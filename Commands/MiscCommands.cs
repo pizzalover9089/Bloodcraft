@@ -28,7 +28,7 @@ internal static class MiscCommands
 
     private const int MAX_PER_MESSAGE = 6;
 
-    [Command(name: "reminders", shortHand: "remindme", adminOnly: false, usage: ".misc remindme", description: "Toggles general reminders for various mod features.")]
+    [Command(name: "reminders", shortHand: "remindme", adminOnly: true, usage: ".misc remindme", description: "Toggles general reminders for various mod features.")]
     public static void LogExperienceCommand(ChatCommandContext ctx)
     {
         ulong steamId = ctx.Event.User.PlatformId;
@@ -37,7 +37,7 @@ internal static class MiscCommands
         LocalizationService.HandleReply(ctx, $"Reminders {(GetPlayerBool(steamId, REMINDERS_KEY) ? "<color=green>enabled</color>" : "<color=red>disabled</color>")}.");
     }
 
-    [Command(name: "sct", adminOnly: false, usage: ".misc sct [Type]", description: "Toggles various scrolling text elements.")]
+    [Command(name: "sct", adminOnly: true, usage: ".misc sct [Type]", description: "Toggles various scrolling text elements.")]
     public static void ToggleScrollingText(ChatCommandContext ctx, string input = "")
     {
         ulong steamId = ctx.Event.User.PlatformId;
@@ -91,7 +91,7 @@ internal static class MiscCommands
         }
     }
 
-    [Command(name: "starterkit", shortHand: "kitme", adminOnly: false, usage: ".misc kitme", description: "Provides starting kit.")]
+    [Command(name: "starterkit", shortHand: "kitme", adminOnly: true, usage: ".misc kitme", description: "Provides starting kit.")]
     public static void KitMe(ChatCommandContext ctx)
     {
         if (!ConfigService.StarterKit)
@@ -168,7 +168,7 @@ internal static class MiscCommands
         }
     }
 
-    [Command(name: "prepareforthehunt", shortHand: "prepare", adminOnly: false, usage: ".misc prepare", description: "Completes GettingReadyForTheHunt if not already completed.")]
+    [Command(name: "prepareforthehunt", shortHand: "prepare", adminOnly: true, usage: ".misc prepare", description: "Completes GettingReadyForTheHunt if not already completed.")]
     public static void QuickStartCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.LevelingSystem)
@@ -188,7 +188,7 @@ internal static class MiscCommands
         LocalizationService.HandleReply(ctx, "You are now prepared for the hunt!");
     }
 
-    [Command(name: "userstats", adminOnly: false, usage: ".misc userstats", description: "Shows neat information about the player.")]
+    [Command(name: "userstats", adminOnly: true, usage: ".misc userstats", description: "Shows neat information about the player.")]
     public static void GetUserStats(ChatCommandContext ctx)
     {
         Entity userEntity = ctx.Event.SenderUserEntity;
@@ -210,7 +210,7 @@ internal static class MiscCommands
         LocalizationService.HandleReply(ctx, $"<color=white>VBloods Slain</color>: <color=#FF5733>{VBloodKills}</color> | <color=white>Units Killed</color>: <color=#FFD700>{UnitKills}</color> | <color=white>Deaths</color>: <color=#808080>{Deaths}</color> | <color=white>Time Online</color>: <color=#1E90FF>{OnlineTime}</color>hr | <color=white>Distance Traveled</color>: <color=#32CD32>{DistanceTraveled}</color>kf | <color=white>Blood Consumed</color>: <color=red>{LitresBloodConsumed}</color>L");
     }
 
-    [Command(name: "silence", adminOnly: false, usage: ".misc silence", description: "Resets stuck combat music if needed.")]
+    [Command(name: "silence", adminOnly: true, usage: ".misc silence", description: "Resets stuck combat music if needed.")]
     public static void ResetMusicCommand(ChatCommandContext ctx)
     {
         Entity character = ctx.Event.SenderCharacterEntity;

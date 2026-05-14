@@ -28,7 +28,7 @@ internal static class PrestigeCommands
     static readonly PrefabGUID _shroudBuff = new(1504279833);
     static readonly PrefabGUID _shroudCloak = new(1063517722);
 
-    [Command(name: "self", shortHand: "me", adminOnly: false, usage: ".prestige me [PrestigeType]", description: "Handles player prestiging.")]
+    [Command(name: "self", shortHand: "me", adminOnly: true, usage: ".prestige me [PrestigeType]", description: "Handles player prestiging.")]
     public static void PrestigeCommand(ChatCommandContext ctx, string prestigeType)
     {
         if (!ConfigService.PrestigeSystem)
@@ -129,7 +129,7 @@ internal static class PrestigeCommands
         }
     }
 
-    [Command(name: "get", adminOnly: false, usage: ".prestige get [PrestigeType]", description: "Shows information about player's prestige status.")]
+    [Command(name: "get", adminOnly: true, usage: ".prestige get [PrestigeType]", description: "Shows information about player's prestige status.")]
     public static void GetPrestigeCommand(ChatCommandContext ctx, string prestigeType)
     {
         if (!ConfigService.PrestigeSystem)
@@ -369,7 +369,7 @@ internal static class PrestigeCommands
         }
     }
 
-    [Command(name: "syncbuffs", shortHand: "sb", adminOnly: false, usage: ".prestige sb", description: "Applies prestige buffs appropriately if not present.")]
+    [Command(name: "syncbuffs", shortHand: "sb", adminOnly: true, usage: ".prestige sb", description: "Applies prestige buffs appropriately if not present.")]
     public static void SyncPrestigeBuffsCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.PrestigeSystem)
@@ -394,7 +394,7 @@ internal static class PrestigeCommands
         }
     }
 
-    [Command(name: "list", shortHand: "l", adminOnly: false, usage: ".prestige l", description: "Lists prestiges available.")]
+    [Command(name: "list", shortHand: "l", adminOnly: true, usage: ".prestige l", description: "Lists prestiges available.")]
     public static void ListPlayerPrestigeTypes(ChatCommandContext ctx)
     {
         if (!ConfigService.PrestigeSystem)
@@ -413,7 +413,7 @@ internal static class PrestigeCommands
         }
     }
 
-    [Command(name: "leaderboard", shortHand: "lb", adminOnly: false, usage: ".prestige lb [PrestigeType]", description: "Lists prestige leaderboard for type.")]
+    [Command(name: "leaderboard", shortHand: "lb", adminOnly: true, usage: ".prestige lb [PrestigeType]", description: "Lists prestige leaderboard for type.")]
     public static void ListPrestigeTypeLeaderboard(ChatCommandContext ctx, string prestigeType)
     {
         if (!ConfigService.PrestigeSystem)
@@ -475,7 +475,7 @@ internal static class PrestigeCommands
         }
     }
 
-    [Command(name: "exoform", adminOnly: false, usage: ".prestige exoform", description: "Toggles taunting to enter exoform.")]
+    [Command(name: "exoform", adminOnly: true, usage: ".prestige exoform", description: "Toggles taunting to enter exoform.")]
     public static void ToggleExoFormEmote(ChatCommandContext ctx)
     {
         if (!ConfigService.ExoPrestiging)
@@ -503,7 +503,7 @@ internal static class PrestigeCommands
         }
     }
 
-    [Command(name: "selectform", shortHand: "sf", adminOnly: false, usage: ".prestige sf [EvolvedVampire|CorruptedSerpent]", description: "Select active exoform shapeshift.")]
+    [Command(name: "selectform", shortHand: "sf", adminOnly: true, usage: ".prestige sf [EvolvedVampire|CorruptedSerpent]", description: "Select active exoform shapeshift.")]
     public static void SelectFormCommand(ChatCommandContext ctx, string shapeshift)
     {
         if (!ConfigService.ExoPrestiging)
@@ -576,7 +576,7 @@ internal static class PrestigeCommands
         }
     }
 
-    [Command(name: "permashroud", shortHand: "shroud", adminOnly: false, usage: ".prestige shroud", description: "Toggles permashroud if applicable.")]
+    [Command(name: "permashroud", shortHand: "shroud", adminOnly: true, usage: ".prestige shroud", description: "Toggles permashroud if applicable.")]
     public static void PermaShroudToggle(ChatCommandContext ctx)
     {
         if (!ConfigService.PrestigeSystem)

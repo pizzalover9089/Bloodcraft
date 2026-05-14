@@ -421,17 +421,17 @@ internal static class ConfigService
     static readonly Lazy<float> _synergyMultiplier = new(() => GetConfigValue<float>("SynergyMultiplier"));
     public static float SynergyMultiplier => _synergyMultiplier.Value;
 
-    static readonly Lazy<string> _bloodKnightWeaponSynergies = new(() => GetConfigValue<string>("BloodKnightWeaponSynergies"));
-    public static string BloodKnightWeaponSynergies => _bloodKnightWeaponSynergies.Value;
+    static readonly Lazy<string> _LuciferiusWeaponSynergies = new(() => GetConfigValue<string>("LuciferiusWeaponSynergies"));
+    public static string LuciferiusWeaponSynergies => _LuciferiusWeaponSynergies.Value;
 
-    static readonly Lazy<string> _bloodKnightBloodSynergies = new(() => GetConfigValue<string>("BloodKnightBloodSynergies"));
-    public static string BloodKnightBloodSynergies => _bloodKnightBloodSynergies.Value;
+    static readonly Lazy<string> _LuciferiusBloodSynergies = new(() => GetConfigValue<string>("LuciferiusBloodSynergies"));
+    public static string LuciferiusBloodSynergies => _LuciferiusBloodSynergies.Value;
 
-    static readonly Lazy<string> _demonHunterWeaponSynergies = new(() => GetConfigValue<string>("DemonHunterWeaponSynergies"));
-    public static string DemonHunterWeaponSynergies => _demonHunterWeaponSynergies.Value;
+    static readonly Lazy<string> _ValentiusWeaponSynergies = new(() => GetConfigValue<string>("ValentiusWeaponSynergies"));
+    public static string ValentiusWeaponSynergies => _ValentiusWeaponSynergies.Value;
 
-    static readonly Lazy<string> _demonHunterBloodSynergies = new(() => GetConfigValue<string>("DemonHunterBloodSynergies"));
-    public static string DemonHunterBloodSynergies => _demonHunterBloodSynergies.Value;
+    static readonly Lazy<string> _ValentiusBloodSynergies = new(() => GetConfigValue<string>("ValentiusBloodSynergies"));
+    public static string ValentiusBloodSynergies => _ValentiusBloodSynergies.Value;
 
     static readonly Lazy<string> _vampireLordWeaponSynergies = new(() => GetConfigValue<string>("VampireLordWeaponSynergies"));
     public static string VampireLordWeaponSynergies => _vampireLordWeaponSynergies.Value;
@@ -460,11 +460,11 @@ internal static class ConfigService
     static readonly Lazy<int> _defaultClassSpell = new(() => GetConfigValue<int>("DefaultClassSpell"));
     public static int DefaultClassSpell => _defaultClassSpell.Value;
 
-    static readonly Lazy<string> _bloodKnightSpells = new(() => GetConfigValue<string>("BloodKnightSpells"));
-    public static string BloodKnightSpells => _bloodKnightSpells.Value;
+    static readonly Lazy<string> _LuciferiusSpells = new(() => GetConfigValue<string>("LuciferiusSpells"));
+    public static string LuciferiusSpells => _LuciferiusSpells.Value;
 
-    static readonly Lazy<string> _demonHunterSpells = new(() => GetConfigValue<string>("DemonHunterSpells"));
-    public static string DemonHunterSpells => _demonHunterSpells.Value;
+    static readonly Lazy<string> _ValentiusSpells = new(() => GetConfigValue<string>("ValentiusSpells"));
+    public static string ValentiusSpells => _ValentiusSpells.Value;
 
     static readonly Lazy<string> _vampireLordSpells = new(() => GetConfigValue<string>("VampireLordSpells"));
     public static string VampireLordSpells => _vampireLordSpells.Value;
@@ -477,6 +477,43 @@ internal static class ConfigService
 
     static readonly Lazy<string> _deathMageSpells = new(() => GetConfigValue<string>("DeathMageSpells"));
     public static string DeathMageSpells => _deathMageSpells.Value;
+
+    static readonly Lazy<string> _luciferiusAttributes = new(() => GetConfigValue<string>("LuciferiusAttributes"));
+    public static string LuciferiusAttributes => _luciferiusAttributes.Value;
+
+    static readonly Lazy<string> _luciferiusBuffs = new(() => GetConfigValue<string>("LuciferiusBuffs"));
+    public static string LuciferiusBuffs => _luciferiusBuffs.Value;
+
+    static readonly Lazy<string> _valentiusAttributes = new(() => GetConfigValue<string>("ValentiusAttributes"));
+    public static string ValentiusAttributes => _valentiusAttributes.Value;
+
+    static readonly Lazy<string> _valentiusBuffs = new(() => GetConfigValue<string>("ValentiusBuffs"));
+    public static string ValentiusBuffs => _valentiusBuffs.Value;
+
+    static readonly Lazy<string> _vampireLordAttributes = new(() => GetConfigValue<string>("VampireLordAttributes"));
+    public static string VampireLordAttributes => _vampireLordAttributes.Value;
+
+    static readonly Lazy<string> _vampireLordBuffs = new(() => GetConfigValue<string>("VampireLordBuffs"));
+    public static string VampireLordBuffs => _vampireLordBuffs.Value;
+
+    static readonly Lazy<string> _shadowBladeAttributes = new(() => GetConfigValue<string>("ShadowBladeAttributes"));
+    public static string ShadowBladeAttributes => _shadowBladeAttributes.Value;
+
+    static readonly Lazy<string> _shadowBladeBuffs = new(() => GetConfigValue<string>("ShadowBladeBuffs"));
+    public static string ShadowBladeBuffs => _shadowBladeBuffs.Value;
+
+    static readonly Lazy<string> _arcaneSorcererAttributes = new(() => GetConfigValue<string>("ArcaneSorcererAttributes"));
+    public static string ArcaneSorcererAttributes => _arcaneSorcererAttributes.Value;
+
+    static readonly Lazy<string> _arcaneSorcererBuffs = new(() => GetConfigValue<string>("ArcaneSorcererBuffs"));
+    public static string ArcaneSorcererBuffs => _arcaneSorcererBuffs.Value;
+
+    static readonly Lazy<string> _deathMageAttributes = new(() => GetConfigValue<string>("DeathMageAttributes"));
+    public static string DeathMageAttributes => _deathMageAttributes.Value;
+
+    static readonly Lazy<string> _deathMageBuffs = new(() => GetConfigValue<string>("DeathMageBuffs"));
+    public static string DeathMageBuffs => _deathMageBuffs.Value;
+
     public static class ConfigInitialization
     {
         static readonly Regex _regex = new(@"^\[(.+)\]$");
@@ -671,16 +708,16 @@ internal static class ConfigService
             new ConfigEntryDefinition("Classes", "SynergyMultiplier", 1.5f, "Multiplier for class stat synergies to base stat cap."),
 
             // eyeing for either revamp or expanding to make up for blood buffs
-            new ConfigEntryDefinition("Classes", "BloodKnightWeaponSynergies",
+            new ConfigEntryDefinition("Classes", "LuciferiusWeaponSynergies",
                 $"{WeaponStatType.MaxHealth},{WeaponStatType.PrimaryAttackSpeed},{WeaponStatType.PrimaryLifeLeech},{WeaponStatType.PhysicalPower}",
-                "Blood Knight weapon synergies."),
-            new ConfigEntryDefinition("Classes", "BloodKnightBloodSynergies",
+                "Luciferius weapon synergies."),
+            new ConfigEntryDefinition("Classes", "LuciferiusBloodSynergies",
                 $"{BloodStatType.DamageReduction},{BloodStatType.ReducedBloodDrain},{BloodStatType.WeaponCooldownRecoveryRate},{BloodStatType.AbilityAttackSpeed}",
-                "Blood Knight blood synergies."),
-            new ConfigEntryDefinition("Classes", "DemonHunterWeaponSynergies",
+                "Luciferius blood synergies."),
+            new ConfigEntryDefinition("Classes", "ValentiusWeaponSynergies",
                 $"{WeaponStatType.MovementSpeed},{WeaponStatType.PrimaryAttackSpeed},{WeaponStatType.PhysicalCritChance},{WeaponStatType.PhysicalCritDamage}",
                 "Demon Hunter weapon synergies."),
-            new ConfigEntryDefinition("Classes", "DemonHunterBloodSynergies",
+            new ConfigEntryDefinition("Classes", "ValentiusBloodSynergies",
                 $"{BloodStatType.PhysicalResistance},{BloodStatType.ReducedBloodDrain},{BloodStatType.WeaponCooldownRecoveryRate},{BloodStatType.MinionDamage}",
                 "Demon Hunter blood synergies"),
             new ConfigEntryDefinition("Classes", "VampireLordWeaponSynergies",
@@ -710,12 +747,49 @@ internal static class ConfigService
 
             // need to revamp these to some degree and add new spells etc.
             new ConfigEntryDefinition("Classes", "DefaultClassSpell", -433204738, "Default spell (veil of shadow) available to all classes."),
-            new ConfigEntryDefinition("Classes", "BloodKnightSpells", "-880131926,651613264,2067760264,189403977,375131842", "Blood Knight shift spells, granted at levels of prestige."),
-            new ConfigEntryDefinition("Classes", "DemonHunterSpells", "-356990326,-987810170,1071205195,1249925269,-914344112", "Demon Hunter shift spells, granted at levels of prestige."),
+            new ConfigEntryDefinition("Classes", "LuciferiusSpells", "-880131926,651613264,2067760264,189403977,375131842", "Luciferius shift spells, granted at levels of prestige."),
+            new ConfigEntryDefinition("Classes", "ValentiusSpells", "-356990326,-987810170,1071205195,1249925269,-914344112", "Demon Hunter shift spells, granted at levels of prestige."),
             new ConfigEntryDefinition("Classes", "VampireLordSpells", "78384915,295045820,-1000260252,91249849,1966330719", "Vampire Lord shift spells, granted at levels of prestige."),
             new ConfigEntryDefinition("Classes", "ShadowBladeSpells", "1019568127,1575317901,1112116762,-358319417,1174831223", "Shadow Blade shift spells, granted at levels of prestige."),
             new ConfigEntryDefinition("Classes", "ArcaneSorcererSpells", "247896794,268059675,-242769430,-2053450457,1650878435", "Arcane Sorcerer shift spells, granted at levels of prestige."),
-            new ConfigEntryDefinition("Classes", "DeathMageSpells", "-1204819086,481411985,1961570821,2138402840,-1781779733", "Death Mage shift spells, granted at levels of prestige.")
+            new ConfigEntryDefinition("Classes", "DeathMageSpells", "-1204819086,481411985,1961570821,2138402840,-1781779733", "Death Mage shift spells, granted at levels of prestige."),
+
+            // Class-specific attributes (bonus stats per class) - FULL support for all ClassStatType values
+            new ConfigEntryDefinition("Classes", "LuciferiusAttributes", 
+                "PhysicalPower:0.15,MaxHealth:0.10", 
+                "Luciferius class bonus attributes (format: StatType:Value,StatType:Value). Supported: PhysicalPower, ResourcePower, SiegePower, ResourceYield, MaxHealth, MovementSpeed, CooldownRecoveryRate, PhysicalResistance, FireResistance, HolyResistance, SilverResistance, SunChargeTime, SunResistance, GarlicResistance, Vision, SpellResistance, Radial_SpellResistance, SpellPower, PassiveHealthRegen, PhysicalLifeLeech, SpellLifeLeech, PhysicalCriticalStrikeChance, PhysicalCriticalStrikeDamage, SpellCriticalStrikeChance, SpellCriticalStrikeDamage, AbilityAttackSpeed, DamageVsUndeads, DamageVsHumans, DamageVsDemons, DamageVsMechanical, DamageVsBeasts, DamageVsCastleObjects, DamageVsVampires, ResistVsUndeads, ResistVsHumans, ResistVsDemons, ResistVsMechanical, ResistVsBeasts, ResistVsCastleObjects, ResistVsVampires, DamageVsWood, DamageVsMineral, DamageVsVegetation, DamageVsLightArmor, DamageVsVBloods, DamageVsMagic, ReducedResourceDurabilityLoss, PrimaryAttackSpeed, ImmuneToHazards, PrimaryLifeLeech, HealthRecovery, PrimaryCooldownModifier, FallGravity, PvPResilience, BloodDrain, BonusPhysicalPower, BonusSpellPower, CCReduction, SpellCooldownRecoveryRate, WeaponCooldownRecoveryRate, UltimateCooldownRecoveryRate, MinionDamage, DamageReduction, HealingReceived, IncreasedShieldEfficiency, BloodEfficiency, InventorySlots, SilverCoinResistance, TravelCooldownRecoveryRate, ReducedBloodDrain, BonusMaxHealth, BonusMovementSpeed, BonusShapeshiftMovementSpeed, BonusMountMovementSpeed, UltimateEfficiency, SpellFreeCast, WeaponFreeCast, WeaponSkillPower, FeedCooldownRecoveryRate, BloodMendHealEfficiency, DemountProtection, BloodDrainMultiplier, CorruptionDamageReduction."),
+            new ConfigEntryDefinition("Classes", "LuciferiusBuffs", "", 
+                "Luciferius additional buffs by PrefabGUID (comma-separated, e.g., 123456,789012)."),
+            
+            new ConfigEntryDefinition("Classes", "ValentiusAttributes", 
+                "MovementSpeed:0.15,PrimaryAttackSpeed:0.10", 
+                "Valentius class bonus attributes."),
+            new ConfigEntryDefinition("Classes", "ValentiusBuffs", "", 
+                "Valentius additional buffs by PrefabGUID (comma-separated)."),
+            
+            new ConfigEntryDefinition("Classes", "VampireLordAttributes", 
+                "MaxHealth:0.20,DamageReduction:0.10", 
+                "Vampire Lord class bonus attributes."),
+            new ConfigEntryDefinition("Classes", "VampireLordBuffs", "", 
+                "Vampire Lord additional buffs by PrefabGUID (comma-separated)."),
+            
+            new ConfigEntryDefinition("Classes", "ShadowBladeAttributes", 
+                "MovementSpeed:0.20,PhysicalPower:0.10", 
+                "Shadow Blade class bonus attributes."),
+            new ConfigEntryDefinition("Classes", "ShadowBladeBuffs", "", 
+                "Shadow Blade additional buffs by PrefabGUID (comma-separated)."),
+            
+            new ConfigEntryDefinition("Classes", "ArcaneSorcererAttributes", 
+                "SpellPower:0.20,SpellCriticalStrikeChance:0.10", 
+                "Arcane Sorcerer class bonus attributes."),
+            new ConfigEntryDefinition("Classes", "ArcaneSorcererBuffs", "", 
+                "Arcane Sorcerer additional buffs by PrefabGUID (comma-separated)."),
+            
+            new ConfigEntryDefinition("Classes", "DeathMageAttributes", 
+                "SpellPower:0.15,MaxHealth:0.15", 
+                "Death Mage class bonus attributes."),
+            new ConfigEntryDefinition("Classes", "DeathMageBuffs", "", 
+                "Death Mage additional buffs by PrefabGUID (comma-separated).")
         ];
         public static void InitializeConfig()
         {

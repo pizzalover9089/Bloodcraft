@@ -225,8 +225,8 @@ internal static class DealDamageSystemDetour
 
     static readonly Dictionary<PlayerClass, PrefabGUID> _classOnHitDebuffs = new() // tier 1
     {
-        { PlayerClass.BloodKnight, Buffs.VampireLeechDebuff },
-        { PlayerClass.DemonHunter, Buffs.VampireStaticDebuff },   
+        { PlayerClass.Luciferius, Buffs.VampireLeechDebuff },
+        { PlayerClass.Valentius, Buffs.VampireStaticDebuff },   
         { PlayerClass.VampireLord, Buffs.VampireChillDebuff },  
         { PlayerClass.ShadowBlade, Buffs.VampireIgniteDebuff },   
         { PlayerClass.ArcaneSorcerer, Buffs.VampireWeakenDebuff }, 
@@ -235,8 +235,8 @@ internal static class DealDamageSystemDetour
 
     static readonly Dictionary<PlayerClass, PrefabGUID> _classOnHitEffects = new() // tier 2
     {
-        { PlayerClass.BloodKnight, new(2085766220) },    // lesser bloodrage
-        { PlayerClass.DemonHunter, new(-737425100) },    // lesser stormshield
+        { PlayerClass.Luciferius, new(2085766220) },    // lesser bloodrage
+        { PlayerClass.Valentius, new(-737425100) },    // lesser stormshield
         { PlayerClass.VampireLord, new(620130895) },     // lesser frozenweapon
         { PlayerClass.ShadowBlade, new(763939566) },     // lesser powersurge
         { PlayerClass.ArcaneSorcerer, new(1433921398) }, // lesser aegis
@@ -387,7 +387,7 @@ internal static class DealDamageSystemDetour
                         {
                             if (dealDamageEvent.Target.HasBuff(prefabGuid) && _classOnHitEffects.TryGetValue(playerClass, out prefabGuid))
                             {
-                                if (playerClass.Equals(PlayerClass.DemonHunter))
+                                if (playerClass.Equals(PlayerClass.Valentius))
                                 {
                                     if (!playerCharacter.HasBuff(_stormShield03))
                                     {

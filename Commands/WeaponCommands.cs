@@ -32,7 +32,7 @@ internal static class WeaponCommands
     private const int WEAPON_STAT_BATCH = 6;
     private const int STAT_LIST_BATCH = 4;
 
-    [Command(name: "get", adminOnly: false, usage: ".wep get", description: "Displays current weapon expertise details.")]
+    [Command(name: "get", adminOnly: true, usage: ".wep get", description: "Displays current weapon expertise details.")]
     public static void GetExpertiseCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.ExpertiseSystem)
@@ -89,7 +89,7 @@ internal static class WeaponCommands
         }
     }
 
-    [Command(name: "log", adminOnly: false, usage: ".wep log", description: "Toggles expertise logging.")]
+    [Command(name: "log", adminOnly: true, usage: ".wep log", description: "Toggles expertise logging.")]
     public static void LogExpertiseCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.ExpertiseSystem)
@@ -104,7 +104,7 @@ internal static class WeaponCommands
         LocalizationService.HandleReply(ctx, $"Expertise logging is now {(GetPlayerBool(steamId, WEAPON_LOG_KEY) ? "<color=green>enabled</color>" : "<color=red>disabled</color>")}.");
     }
 
-    [Command(name: "choosestat", shortHand: "cst", adminOnly: false, usage: ".wep cst [WeaponOrStat] [WeaponStat]", description: "Choose a weapon stat to enhance based on your expertise.")]
+    [Command(name: "choosestat", shortHand: "cst", adminOnly: true, usage: ".wep cst [WeaponOrStat] [WeaponStat]", description: "Choose a weapon stat to enhance based on your expertise.")]
     public static void ChooseWeaponStat(ChatCommandContext ctx, string weaponOrStat, int statType = default)
     {
         if (!ConfigService.ExpertiseSystem)
@@ -176,7 +176,7 @@ internal static class WeaponCommands
         }
     }
 
-    [Command(name: "resetstats", shortHand: "rst", adminOnly: false, usage: ".wep rst", description: "Reset the stats for current weapon.")]
+    [Command(name: "resetstats", shortHand: "rst", adminOnly: true, usage: ".wep rst", description: "Reset the stats for current weapon.")]
     public static void ResetWeaponStats(ChatCommandContext ctx)
     {
         if (!ConfigService.ExpertiseSystem)
@@ -272,7 +272,7 @@ internal static class WeaponCommands
         }
     }
 
-    [Command(name: "liststats", shortHand: "lst", adminOnly: false, usage: ".wep lst", description: "Lists weapon stats available.")]
+    [Command(name: "liststats", shortHand: "lst", adminOnly: true, usage: ".wep lst", description: "Lists weapon stats available.")]
     public static void ListWeaponStatsCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.ExpertiseSystem)
@@ -301,7 +301,7 @@ internal static class WeaponCommands
         }
     }
 
-    [Command(name: "list", shortHand: "l", adminOnly: false, usage: ".wep l", description: "Lists weapon expertises available.")]
+    [Command(name: "list", shortHand: "l", adminOnly: true, usage: ".wep l", description: "Lists weapon expertises available.")]
     public static void ListWeaponsCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.ExpertiseSystem)
@@ -397,7 +397,7 @@ internal static class WeaponCommands
         }
     }
 
-    [Command(name: "lockspells", shortHand: "locksp", adminOnly: false, usage: ".wep locksp", description: "Locks in the next spells equipped to use in your unarmed slots.")]
+    [Command(name: "lockspells", shortHand: "locksp", adminOnly: true, usage: ".wep locksp", description: "Locks in the next spells equipped to use in your unarmed slots.")]
     public static void LockPlayerSpells(ChatCommandContext ctx)
     {
         if (!ConfigService.UnarmedSlots)

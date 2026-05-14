@@ -81,7 +81,7 @@ internal static class Core
     [
         PrefabGUIDs.Buff_Shared_Return,
         PrefabGUIDs.Buff_Shared_Return_NoInvulernable,
-        PrefabGUIDs.Buff_Vampire_BloodKnight_Return,
+        PrefabGUIDs.Buff_Vampire_Luciferius_Return,
         PrefabGUIDs.Buff_Vampire_Dracula_Return,
         PrefabGUIDs.Buff_Dracula_Return,
         PrefabGUIDs.Buff_WerewolfChieftain_Return,

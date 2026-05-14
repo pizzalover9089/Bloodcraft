@@ -70,7 +70,7 @@ internal static class FamiliarCommands
         {"Shiny", ToggleShinies}
     };
 
-    [Command(name: "bind", shortHand: "b", adminOnly: false, usage: ".fam b [#]", description: "Activates specified familiar from current list.")]
+    [Command(name: "bind", shortHand: "b", adminOnly: true, usage: ".fam b [#]", description: "Activates specified familiar from current list.")]
     public static void BindFamiliar(ChatCommandContext ctx, int boxIndex)
     {
         if (!ConfigService.FamiliarSystem)
@@ -85,7 +85,7 @@ internal static class FamiliarCommands
         Familiars.BindFamiliar(user, playerCharacter, boxIndex);
     }
 
-    [Command(name: "unbind", shortHand: "ub", adminOnly: false, usage: ".fam ub", description: "Destroys active familiar.")]
+    [Command(name: "unbind", shortHand: "ub", adminOnly: true, usage: ".fam ub", description: "Destroys active familiar.")]
     public static void UnbindFamiliar(ChatCommandContext ctx)
     {
         if (!ConfigService.FamiliarSystem)
@@ -100,7 +100,7 @@ internal static class FamiliarCommands
         Familiars.UnbindFamiliar(user, playerCharacter);
     }
 
-    [Command(name: "list", shortHand: "l", adminOnly: false, usage: ".fam l", description: "Lists unlocked familiars from current box.")]
+    [Command(name: "list", shortHand: "l", adminOnly: true, usage: ".fam l", description: "Lists unlocked familiars from current box.")]
     public static void ListFamiliars(ChatCommandContext ctx)
     {
         if (!ConfigService.FamiliarSystem)
@@ -153,7 +153,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "listboxes", shortHand: "boxes", adminOnly: false, usage: ".fam boxes", description: "Shows the available familiar boxes.")]
+    [Command(name: "listboxes", shortHand: "boxes", adminOnly: true, usage: ".fam boxes", description: "Shows the available familiar boxes.")]
     public static void ListFamiliarSets(ChatCommandContext ctx)
     {
         if (!ConfigService.FamiliarSystem)
@@ -185,7 +185,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "choosebox", shortHand: "cb", adminOnly: false, usage: ".fam cb [Name]", description: "Choose active box of familiars.")]
+    [Command(name: "choosebox", shortHand: "cb", adminOnly: true, usage: ".fam cb [Name]", description: "Choose active box of familiars.")]
     public static void SelectBoxCommand(ChatCommandContext ctx, string name)
     {
         if (!ConfigService.FamiliarSystem)
@@ -208,7 +208,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "renamebox", shortHand: "rb", adminOnly: false, usage: ".fam rb [CurrentName] [NewName]", description: "Renames a box.")]
+    [Command(name: "renamebox", shortHand: "rb", adminOnly: true, usage: ".fam rb [CurrentName] [NewName]", description: "Renames a box.")]
     public static void RenameBoxCommand(ChatCommandContext ctx, string current, string name)
     {
         if (!ConfigService.FamiliarSystem)
@@ -243,7 +243,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "movebox", shortHand: "mb", adminOnly: false, usage: ".fam mb [BoxName]", description: "Moves active familiar to specified box.")]
+    [Command(name: "movebox", shortHand: "mb", adminOnly: true, usage: ".fam mb [BoxName]", description: "Moves active familiar to specified box.")]
     public static void MoveFamiliar(ChatCommandContext ctx, string name)
     {
         if (!ConfigService.FamiliarSystem)
@@ -289,7 +289,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "deletebox", shortHand: "db", adminOnly: false, usage: ".fam db [BoxName]", description: "Deletes specified box if empty.")]
+    [Command(name: "deletebox", shortHand: "db", adminOnly: true, usage: ".fam db [BoxName]", description: "Deletes specified box if empty.")]
     public static void DeleteBoxCommand(ChatCommandContext ctx, string name)
     {
         if (!ConfigService.FamiliarSystem)
@@ -319,7 +319,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "addbox", shortHand: "ab", adminOnly: false, usage: ".fam ab [BoxName]", description: "Adds empty box with name.")]
+    [Command(name: "addbox", shortHand: "ab", adminOnly: true, usage: ".fam ab [BoxName]", description: "Adds empty box with name.")]
     public static void AddBoxCommand(ChatCommandContext ctx, string name)
     {
         if (!ConfigService.FamiliarSystem)
@@ -389,7 +389,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "echoes", adminOnly: false, usage: ".fam echoes [VBloodName]", description: "VBlood purchasing for exo reward with quantity scaling to unit tier.")] // reminding me to deal with werewolves, eventually >_>
+    [Command(name: "echoes", adminOnly: true, usage: ".fam echoes [VBloodName]", description: "VBlood purchasing for exo reward with quantity scaling to unit tier.")] // reminding me to deal with werewolves, eventually >_>
     public static void PurchaseVBloodCommand(ChatCommandContext ctx, string vBlood)
     {
         if (!ConfigService.FamiliarSystem)
@@ -498,7 +498,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "remove", shortHand: "r", adminOnly: false, usage: ".fam r [#]", description: "Removes familiar from current set permanently.")]
+    [Command(name: "remove", shortHand: "r", adminOnly: true, usage: ".fam r [#]", description: "Removes familiar from current set permanently.")]
     public static void DeleteFamiliarCommand(ChatCommandContext ctx, int choice)
     {
         if (!ConfigService.FamiliarSystem)
@@ -531,7 +531,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "toggle", shortHand: "t", usage: ".fam t", description: "Calls or dismisses familar.", adminOnly: false)]
+    [Command(name: "toggle", shortHand: "t", usage: ".fam t", description: "Calls or dismisses familar.", adminOnly: true)]
     public static void ToggleFamiliarCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.FamiliarSystem)
@@ -557,7 +557,7 @@ internal static class FamiliarCommands
         EmoteSystemPatch.CallDismiss(ctx.Event.User, playerCharacter, steamId);
     }
 
-    [Command(name: "togglecombat", shortHand: "c", usage: ".fam c", description: "Enables or disables combat for familiar.", adminOnly: false)]
+    [Command(name: "togglecombat", shortHand: "c", usage: ".fam c", description: "Enables or disables combat for familiar.", adminOnly: true)]
     public static void ToggleCombatCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.FamiliarSystem)
@@ -588,7 +588,7 @@ internal static class FamiliarCommands
         EmoteSystemPatch.CombatMode(ctx.Event.User, playerCharacter, steamId);
     }
 
-    [Command(name: "emotes", shortHand: "e", usage: ".fam e", description: "Toggle emote actions.", adminOnly: false)]
+    [Command(name: "emotes", shortHand: "e", usage: ".fam e", description: "Toggle emote actions.", adminOnly: true)]
     public static void ToggleEmoteActionsCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.FamiliarSystem)
@@ -603,7 +603,7 @@ internal static class FamiliarCommands
         LocalizationService.HandleReply(ctx, $"Emote actions {(GetPlayerBool(steamId, EMOTE_ACTIONS_KEY) ? "<color=green>enabled</color>" : "<color=red>disabled</color>")}!");
     }
 
-    [Command(name: "emoteactions", shortHand: "actions", usage: ".fam actions", description: "Shows available emote actions.", adminOnly: false)]
+    [Command(name: "emoteactions", shortHand: "actions", usage: ".fam actions", description: "Shows available emote actions.", adminOnly: true)]
     public static void ListEmoteActionsCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.FamiliarSystem)
@@ -626,7 +626,7 @@ internal static class FamiliarCommands
         LocalizationService.HandleReply(ctx, emotes);
     }
 
-    [Command(name: "getlevel", shortHand: "gl", adminOnly: false, usage: ".fam gl", description: "Display current familiar leveling progress.")]
+    [Command(name: "getlevel", shortHand: "gl", adminOnly: true, usage: ".fam gl", description: "Display current familiar leveling progress.")]
     public static void GetFamiliarLevelCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.FamiliarSystem)
@@ -837,7 +837,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "prestige", shortHand: "pr", adminOnly: false, usage: ".fam pr", description: "Prestiges familiar if conditions are met, raising base stats by configured multiplier.")]
+    [Command(name: "prestige", shortHand: "pr", adminOnly: true, usage: ".fam pr", description: "Prestiges familiar if conditions are met, raising base stats by configured multiplier.")]
     public static void PrestigeFamiliarCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.FamiliarSystem)
@@ -959,7 +959,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "reset", adminOnly: false, usage: ".fam reset", description: "Resets (destroys) entities found in followerbuffer and clears familiar actives data.")]
+    [Command(name: "reset", adminOnly: true, usage: ".fam reset", description: "Resets (destroys) entities found in followerbuffer and clears familiar actives data.")]
     public static void ResetFamiliarsCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.FamiliarSystem)
@@ -999,7 +999,7 @@ internal static class FamiliarCommands
         LocalizationService.HandleReply(ctx, "Familiar actives and followers cleared.");
     }
 
-    [Command(name: "search", shortHand: "s", adminOnly: false, usage: ".fam s [Name]", description: "Searches boxes for familiar(s) with matching name.")]
+    [Command(name: "search", shortHand: "s", adminOnly: true, usage: ".fam s [Name]", description: "Searches boxes for familiar(s) with matching name.")]
     public static void FindFamiliarCommand(ChatCommandContext ctx, string name)
     {
         if (!ConfigService.FamiliarSystem)
@@ -1097,7 +1097,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "smartbind", shortHand: "sb", adminOnly: false, usage: ".fam sb [Name]", description: "Searches and binds a familiar. If multiple matches are found, returns a list for clarification.")]
+    [Command(name: "smartbind", shortHand: "sb", adminOnly: true, usage: ".fam sb [Name]", description: "Searches and binds a familiar. If multiple matches are found, returns a list for clarification.")]
     public static void SmartBindFamiliarCommand(ChatCommandContext ctx, string name)
     {
         if (!ConfigService.FamiliarSystem)
@@ -1178,7 +1178,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "shinybuff", shortHand: "shiny", adminOnly: false, usage: ".fam shiny [SpellSchool]", description: "Spend vampiric dust to make your familiar shiny!")]
+    [Command(name: "shinybuff", shortHand: "shiny", adminOnly: true, usage: ".fam shiny [SpellSchool]", description: "Spend vampiric dust to make your familiar shiny!")]
     public static void ShinyFamiliarCommand(ChatCommandContext ctx, string spellSchool = "")
     {
         if (!ConfigService.FamiliarSystem)
@@ -1247,7 +1247,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "toggleoption", shortHand: "option", adminOnly: false, usage: ".fam option [Setting]", description: "Toggles various familiar settings.")]
+    [Command(name: "toggleoption", shortHand: "option", adminOnly: true, usage: ".fam option [Setting]", description: "Toggles various familiar settings.")]
     public static void ToggleFamiliarSettingCommand(ChatCommandContext ctx, string option)
     {
         if (!ConfigService.FamiliarSystem)
@@ -1273,7 +1273,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "listbattlegroups", shortHand: "bgs", adminOnly: false, usage: ".fam bgs", description: "Lists available battle groups.")]
+    [Command(name: "listbattlegroups", shortHand: "bgs", adminOnly: true, usage: ".fam bgs", description: "Lists available battle groups.")]
     public static void ListBattleGroupsCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.FamiliarSystem)
@@ -1310,7 +1310,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "listbattlegroup", shortHand: "bg", adminOnly: false, usage: ".fam bg [BattleGroup]", description: "Displays details of the specified battle group, or the active one if none is given.")]
+    [Command(name: "listbattlegroup", shortHand: "bg", adminOnly: true, usage: ".fam bg [BattleGroup]", description: "Displays details of the specified battle group, or the active one if none is given.")]
     public static void ShowBattleGroupCommand(ChatCommandContext ctx, string groupName = "")
     {
         if (!ConfigService.FamiliarSystem)
@@ -1341,7 +1341,7 @@ internal static class FamiliarCommands
         FamiliarBattleGroupsManager.HandleBattleGroupDetailsReply(ctx, steamId, battleGroup);
     }
 
-    [Command(name: "choosebattlegroup", shortHand: "cbg", adminOnly: false, usage: ".fam cbg [BattleGroup]", description: "Sets active battle group.")]
+    [Command(name: "choosebattlegroup", shortHand: "cbg", adminOnly: true, usage: ".fam cbg [BattleGroup]", description: "Sets active battle group.")]
     public static void ChooseBattleGroupCommand(ChatCommandContext ctx, string groupName)
     {
         if (!ConfigService.FamiliarSystem)
@@ -1367,7 +1367,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "addbattlegroup", shortHand: "abg", adminOnly: false, usage: ".fam abg [BattleGroup]", description: "Creates new battle group.")]
+    [Command(name: "addbattlegroup", shortHand: "abg", adminOnly: true, usage: ".fam abg [BattleGroup]", description: "Creates new battle group.")]
     public static void AddBattleGroupCommand(ChatCommandContext ctx, string groupName)
     {
         if (!ConfigService.FamiliarSystem)
@@ -1389,7 +1389,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "slotbattlegroup", shortHand: "sbg", adminOnly: false, usage: ".fam sbg [BattleGroupOrSlot] [Slot]", description: "Assigns active familiar to a battle group slot. If no battle group is specified, assigns to active group.")]
+    [Command(name: "slotbattlegroup", shortHand: "sbg", adminOnly: true, usage: ".fam sbg [BattleGroupOrSlot] [Slot]", description: "Assigns active familiar to a battle group slot. If no battle group is specified, assigns to active group.")]
     public static void SetFamiliarInBattleGroupCommand(ChatCommandContext ctx, string groupOrSlot, int slotIndex = default)
     {
         if (!ConfigService.FamiliarSystem)
@@ -1435,7 +1435,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "deletebattlegroup", shortHand: "dbg", adminOnly: false, usage: ".fam dbg [BattleGroup]", description: "Deletes a battle group.")]
+    [Command(name: "deletebattlegroup", shortHand: "dbg", adminOnly: true, usage: ".fam dbg [BattleGroup]", description: "Deletes a battle group.")]
     public static void DeleteBattleGroupCommand(ChatCommandContext ctx, string groupName)
     {
         if (!ConfigService.FamiliarSystem)
@@ -1457,7 +1457,7 @@ internal static class FamiliarCommands
         }
     }
 
-    [Command(name: "challenge", adminOnly: false, usage: ".fam challenge [PlayerName]", description: "Challenges a player to battle or displays queue details.")]
+    [Command(name: "challenge", adminOnly: true, usage: ".fam challenge [PlayerName]", description: "Challenges a player to battle or displays queue details.")]
     public static void ChallengePlayerCommand(ChatCommandContext ctx, string name = "")
     {
         if (!ConfigService.FamiliarSystem || !ConfigService.FamiliarBattles)

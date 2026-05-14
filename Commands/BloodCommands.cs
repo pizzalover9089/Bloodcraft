@@ -27,7 +27,7 @@ internal static class BloodCommands
     private const int STATS_BATCH_SIZE = 6;
     private const int LIST_BATCH_SIZE = 4;
 
-    [Command(name: "get", adminOnly: false, usage: ".bl get [BloodType]", description: "Display current blood legacy details.")]
+    [Command(name: "get", adminOnly: true, usage: ".bl get [BloodType]", description: "Display current blood legacy details.")]
     public static void GetLegacyCommand(ChatCommandContext ctx, string blood = null)
     {
         if (!ConfigService.LegacySystem)
@@ -98,7 +98,7 @@ internal static class BloodCommands
         }
     }
 
-    [Command(name: "log", adminOnly: false, usage: ".bl log", description: "Toggles Legacy progress logging.")]
+    [Command(name: "log", adminOnly: true, usage: ".bl log", description: "Toggles Legacy progress logging.")]
     public static void LogLegacyCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.LegacySystem)
@@ -113,7 +113,7 @@ internal static class BloodCommands
         LocalizationService.HandleReply(ctx, $"Blood Legacy logging {(GetPlayerBool(steamId, BLOOD_LOG_KEY) ? "<color=green>enabled</color>" : "<color=red>disabled</color>")}.");
     }
 
-    [Command(name: "choosestat", shortHand: "cst", adminOnly: false, usage: ".bl cst [BloodOrStat] [BloodStat]", description: "Choose a bonus stat to enhance for your blood legacy.")]
+    [Command(name: "choosestat", shortHand: "cst", adminOnly: true, usage: ".bl cst [BloodOrStat] [BloodStat]", description: "Choose a bonus stat to enhance for your blood legacy.")]
     public static void ChooseBloodStat(ChatCommandContext ctx, string bloodOrStat, int statType = default)
     {
         if (!ConfigService.LegacySystem)
@@ -194,7 +194,7 @@ internal static class BloodCommands
         }
     }
 
-    [Command(name: "resetstats", shortHand: "rst", adminOnly: false, usage: ".bl rst", description: "Reset stats for current blood.")]
+    [Command(name: "resetstats", shortHand: "rst", adminOnly: true, usage: ".bl rst", description: "Reset stats for current blood.")]
     public static void ResetBloodStats(ChatCommandContext ctx)
     {
         if (!ConfigService.LegacySystem)
@@ -245,7 +245,7 @@ internal static class BloodCommands
         }
     }
 
-    [Command(name: "liststats", shortHand: "lst", adminOnly: false, usage: ".bl lst", description: "Lists blood stats available.")]
+    [Command(name: "liststats", shortHand: "lst", adminOnly: true, usage: ".bl lst", description: "Lists blood stats available.")]
     public static void ListBloodStatsAvailable(ChatCommandContext ctx)
     {
         if (!ConfigService.LegacySystem)
@@ -318,7 +318,7 @@ internal static class BloodCommands
         LocalizationService.HandleReply(ctx, $"<color=red>{BloodHandler.GetBloodType()}</color> legacy set to [<color=white>{level}</color>] for <color=green>{foundUser.CharacterName}</color>");
     }
 
-    [Command(name: "list", shortHand: "l", adminOnly: false, usage: ".bl l", description: "Lists blood legacies available.")]
+    [Command(name: "list", shortHand: "l", adminOnly: true, usage: ".bl l", description: "Lists blood legacies available.")]
     public static void ListBloodTypesCommand(ChatCommandContext ctx)
     {
         if (!ConfigService.LegacySystem)

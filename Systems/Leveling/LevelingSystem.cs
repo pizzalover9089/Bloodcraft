@@ -256,7 +256,7 @@ internal static class LevelingSystem
             if (_classes && GetPlayerBool(steamId, REMINDERS_KEY) && !steamId.HasClass(out PlayerClass? _))
             {
                 LocalizationService.HandleServerReply(EntityManager, user,
-                    $"Don't forget to choose a class! Use <color=white>'.class l'</color> to view choices and see what they have to offer with <color=white>'.class lb [Class]'</color> (buffs), <color=white>'.class lsp [Class]'</color> (spells), and <color=white>'.class lst [Class]'</color> (synergies). (toggle reminders with <color=white>'.misc remindme'</color>)");
+                    $"Don't forget to choose a class! Use <color=white>'.class l'</color> Contemple as linhagens e seus poderes <color=white>'.class lb [Class]'</color> (buffs), <color=white>'.class cs [Class]'</color> (spells), and <color=white>'.class lst [Class]'</color> (synergies). (toggle reminders with <color=white>'.misc remindme'</color>)");
             }
         }
 

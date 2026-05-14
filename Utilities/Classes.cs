@@ -66,8 +66,8 @@ internal static class Classes
     static readonly Dictionary<PlayerClass, string> _classColorMap = new()
     {
         { PlayerClass.ShadowBlade, "#A020F0" },
-        { PlayerClass.DemonHunter, "#FFD700" },
-        { PlayerClass.BloodKnight, "#FF0000" },
+        { PlayerClass.Valentius, "#FFD700" },
+        { PlayerClass.Luciferius, "#FF0000" },
         { PlayerClass.ArcaneSorcerer, "#008080" },
         { PlayerClass.VampireLord, "#00FFFF" },
         { PlayerClass.DeathMage, "#00FF00" }
@@ -75,7 +75,7 @@ internal static class Classes
 
     public static readonly Dictionary<PlayerClass, List<PrefabGUID>> ClassShiftAbilities = new()
     {
-        [PlayerClass.BloodKnight] =
+        [PlayerClass.Luciferius] =
         [
             new(0),
             new(0),
@@ -101,7 +101,7 @@ internal static class Classes
             new(0),
             new(0)
         ],
-        [PlayerClass.DemonHunter] =
+        [PlayerClass.Valentius] =
         [
             new(0),
             new(0),
@@ -156,13 +156,13 @@ internal static class Classes
     };
 
     // Class Abilities
-    // AB_Vampire_BloodKnight_HighKick_Abilitygroup PrefabGuid(-1638937811)
+    // AB_Vampire_Luciferius_HighKick_Abilitygroup PrefabGuid(-1638937811)
 
     // this does not really pan out anymore but can still use stats as template
     // guess can try to match current default power levels more or less, also need to consider how to remove all of the old buffs gracefully probably by filtering for some uniqueness about their permanence
     public static readonly Dictionary<PrefabGUID, Dictionary<UnitStatType, float>> BuffStatBonuses = new()
     {
-        // Shared - Warrior (BloodKnight & VampireLord)
+        // Shared - Warrior (Luciferius & VampireLord)
         [new PrefabGUID(-500035095)] = new() // SetBonus_SpellPower_T06
         {
             { UnitStatType.MaxHealth, 200f },
@@ -176,7 +176,7 @@ internal static class Classes
             { UnitStatType.HealthRecovery, 0.05f },
         },
 
-        // Unique - BloodKnight
+        // Unique - Luciferius
         [new PrefabGUID(-753729496)] = new() // SetBonus_AttackSpeed_Minor_Buff_01
         {
             { UnitStatType.PhysicalResistance, 0.25f },
@@ -204,7 +204,7 @@ internal static class Classes
             { UnitStatType.WeaponCooldownRecoveryRate, 0.2f },
         },
 
-        // Shared - Rogue (DemonHunter & ShadowBlade)
+        // Shared - Rogue (Valentius & ShadowBlade)
         [new PrefabGUID(-1161614593)] = new() // SetBonus_PhysicalCritChance_T04
         {
             { UnitStatType.PrimaryAttackSpeed, 0.25f }
@@ -218,7 +218,7 @@ internal static class Classes
             { UnitStatType.PhysicalCriticalStrikeChance, 0.2f },
         },
 
-        // Unique - DemonHunter
+        // Unique - Valentius
         [new PrefabGUID(-1630759636)] = new() // SetBonus_MovementSpeed_PhysCritChance_T08
         {
             { UnitStatType.PrimaryCooldownModifier, 0.2f },
@@ -291,8 +291,8 @@ internal static class Classes
 
     public static readonly Dictionary<PlayerClass, (string, string)> ClassWeaponBloodMap = new()
     {
-        { PlayerClass.BloodKnight, (ConfigService.BloodKnightWeaponSynergies, ConfigService.BloodKnightBloodSynergies) },
-        { PlayerClass.DemonHunter, (ConfigService.DemonHunterWeaponSynergies, ConfigService.DemonHunterBloodSynergies) },
+        { PlayerClass.Luciferius, (ConfigService.LuciferiusWeaponSynergies, ConfigService.LuciferiusBloodSynergies) },
+        { PlayerClass.Valentius, (ConfigService.ValentiusWeaponSynergies, ConfigService.ValentiusBloodSynergies) },
         { PlayerClass.VampireLord, (ConfigService.VampireLordWeaponSynergies, ConfigService.VampireLordBloodSynergies) },
         { PlayerClass.ShadowBlade, (ConfigService.ShadowBladeWeaponSynergies, ConfigService.ShadowBladeBloodSynergies) },
         { PlayerClass.ArcaneSorcerer, (ConfigService.ArcaneSorcererWeaponSynergies, ConfigService.ArcaneSorcererBloodSynergies) },
@@ -301,8 +301,8 @@ internal static class Classes
 
     public static readonly Dictionary<PlayerClass, (List<int>, List<int>)> ClassWeaponBloodEnumMap = new()
     {
-        { PlayerClass.BloodKnight, (Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.BloodKnightWeaponSynergies).Select(e => (int)e).ToList(), Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.BloodKnightBloodSynergies).Select(e => (int)e).ToList()) },
-        { PlayerClass.DemonHunter, (Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.DemonHunterWeaponSynergies).Select(e => (int)e).ToList(), Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.DemonHunterBloodSynergies).Select(e => (int)e).ToList()) },
+        { PlayerClass.Luciferius, (Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.LuciferiusWeaponSynergies).Select(e => (int)e).ToList(), Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.LuciferiusBloodSynergies).Select(e => (int)e).ToList()) },
+        { PlayerClass.Valentius, (Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.ValentiusWeaponSynergies).Select(e => (int)e).ToList(), Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.ValentiusBloodSynergies).Select(e => (int)e).ToList()) },
         { PlayerClass.VampireLord, (Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.VampireLordWeaponSynergies).Select(e => (int)e).ToList(), Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.VampireLordBloodSynergies).Select(e => (int)e).ToList()) },
         { PlayerClass.ShadowBlade, (Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.ShadowBladeWeaponSynergies).Select(e => (int)e).ToList(), Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.ShadowBladeBloodSynergies).Select(e => (int)e).ToList()) },
         { PlayerClass.ArcaneSorcerer, (Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.ArcaneSorcererWeaponSynergies).Select(e => (int)e).ToList(), Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.ArcaneSorcererBloodSynergies).Select(e => (int)e).ToList()) },
@@ -312,8 +312,8 @@ internal static class Classes
     /*
     public static readonly Dictionary<PlayerClass, string> ClassBuffMap = new()
     {
-        { PlayerClass.BloodKnight, ConfigService.BloodKnightBuffs },
-        { PlayerClass.DemonHunter, ConfigService.DemonHunterBuffs },
+        { PlayerClass.Luciferius, ConfigService.LuciferiusBuffs },
+        { PlayerClass.Valentius, ConfigService.ValentiusBuffs },
         { PlayerClass.VampireLord, ConfigService.VampireLordBuffs },
         { PlayerClass.ShadowBlade, ConfigService.ShadowBladeBuffs },
         { PlayerClass.ArcaneSorcerer, ConfigService.ArcaneSorcererBuffs },
@@ -323,8 +323,8 @@ internal static class Classes
 
     public static readonly Dictionary<PlayerClass, string> ClassSpellsMap = new()
     {
-        { PlayerClass.BloodKnight, ConfigService.BloodKnightSpells },
-        { PlayerClass.DemonHunter, ConfigService.DemonHunterSpells },
+        { PlayerClass.Luciferius, ConfigService.LuciferiusSpells },
+        { PlayerClass.Valentius, ConfigService.ValentiusSpells },
         { PlayerClass.VampireLord, ConfigService.VampireLordSpells },
         { PlayerClass.ShadowBlade, ConfigService.ShadowBladeSpells },
         { PlayerClass.ArcaneSorcerer, ConfigService.ArcaneSorcererSpells },
@@ -339,6 +339,57 @@ internal static class Classes
         }
 
         return [];
+    }
+    public static readonly Dictionary<PlayerClass, PrefabGUID> ClassPassiveBuffs = new()
+    {
+        { PlayerClass.Luciferius, Buffs.BloodCurseBuff },
+        { PlayerClass.Valentius, Buffs.StormChargeBuff },
+        { PlayerClass.VampireLord, Buffs.FrostWeaponBuff },
+        { PlayerClass.ShadowBlade, Buffs.ChaosHeatedBuff },
+        { PlayerClass.ArcaneSorcerer, Buffs.IllusionShieldBuff },
+        { PlayerClass.DeathMage, Buffs.UnholyAmplifyBuff }
+    };
+    public static void ApplyClassPassiveBuff(Entity playerCharacter, PlayerClass playerClass)
+    {
+        if (ClassPassiveBuffs.TryGetValue(playerClass, out PrefabGUID passiveBuff))
+        {
+            Buffs.TryApplyPermanentBuff(playerCharacter, passiveBuff);
+        }
+    }
+    public static void ReplyClassPassiveBuffs(ChatCommandContext ctx, PlayerClass playerClass)
+    {
+        if (ClassPassiveBuffs.TryGetValue(playerClass, out PrefabGUID passiveBuff))
+        {
+            var prefabGuidEntityMap = PrefabCollectionSystem._PrefabGuidToEntityMap;
+            string buffName = passiveBuff.GetPrefabName();
+
+            if (prefabGuidEntityMap.TryGetValue(passiveBuff, out Entity prefabEntity) && prefabEntity.Has<ModifyUnitStatBuff_DOTS>())
+            {
+                buffName = FormatModifyUnitStatBuffer(prefabEntity);
+            }
+
+            LocalizationService.HandleReply(ctx, $"Buff passivo de {FormatClassName(playerClass)}: <color=yellow>{buffName}</color>");
+        }
+        else
+        {
+            LocalizationService.HandleReply(ctx, $"Nenhum buff passivo encontrado para {FormatClassName(playerClass)}");
+        }
+    }
+    public static bool HasClassPassiveBuff(Entity playerCharacter, PlayerClass playerClass)
+    {
+        if (ClassPassiveBuffs.TryGetValue(playerClass, out PrefabGUID passiveBuff))
+        {
+            return playerCharacter.HasBuff(passiveBuff);
+        }
+
+        return false;
+    }
+    public static void RemoveClassPassiveBuff(Entity playerCharacter, PlayerClass playerClass)
+    {
+        if (ClassPassiveBuffs.TryGetValue(playerClass, out PrefabGUID passiveBuff))
+        {
+            playerCharacter.TryRemoveBuff(passiveBuff);
+        }
     }
     public static bool HandleClassChangeItem(ChatCommandContext ctx)
     {
@@ -559,13 +610,16 @@ internal static class Classes
     {
         if (steamId.HasClass(out PlayerClass? playerClass) && playerClass.HasValue)
         {
-            // List<PrefabGUID> classBuffs = GetClassBuffs(steamId);
-            // RemoveClassBuffs(character, classBuffs);
+            RemoveClassPassiveBuff(character, playerClass.Value);
+            ClassAttributeManager.RemoveClassAttributes(character, playerClass.Value);
+            ClassAttributeManager.RemoveClassBuffs(character, playerClass.Value);
         }
 
         steamId.SetPlayerClass(parsedClassType);
+        ApplyClassPassiveBuff(character, parsedClassType);
+        ClassAttributeManager.ApplyClassAttributes(character, parsedClassType);
+        ClassAttributeManager.ApplyClassBuffs(character, parsedClassType);
         Buffs.RefreshStats(character);
-        // ApplyClassBuffs(character, steamId);
     }
     public static void RemoveShift(Entity character)
     {

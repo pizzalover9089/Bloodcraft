@@ -11,8 +11,8 @@ internal static class ClassManager
 {
     public enum PlayerClass
     {
-        BloodKnight,
-        DemonHunter,
+        Luciferius,
+        Valentius,
         VampireLord,
         ShadowBlade,
         ArcaneSorcerer,
@@ -123,8 +123,8 @@ internal static class ClassManager
         public static IReadOnlyDictionary<PlayerClass, OnHitEffects> ClassOnDamageEffects => _classOnDamageEffects;
         static readonly Dictionary<PlayerClass, OnHitEffects> _classOnDamageEffects = new()
         {
-            { PlayerClass.BloodKnight, new(Buffs.VampireLeechDebuff, Buffs.BloodCurseBuff, true) },
-            { PlayerClass.DemonHunter, new(Buffs.VampireStaticDebuff, Buffs.StormChargeBuff, false) },
+            { PlayerClass.Luciferius, new(Buffs.VampireLeechDebuff, Buffs.BloodCurseBuff, true) },
+            { PlayerClass.Valentius, new(Buffs.VampireStaticDebuff, Buffs.StormChargeBuff, false) },
             { PlayerClass.VampireLord, new(Buffs.VampireChillDebuff, Buffs.FrostWeaponBuff, false) },
             { PlayerClass.ShadowBlade, new(Buffs.VampireIgniteDebuff, Buffs.ChaosHeatedBuff, false) },
             { PlayerClass.ArcaneSorcerer, new(Buffs.VampireWeakenDebuff, Buffs.IllusionShieldBuff, false) },
@@ -219,8 +219,8 @@ internal static class ClassManager
     public static IReadOnlyDictionary<PlayerClass, List<WeaponStatType>> ClassWeaponStatSynergies => _classWeaponStatSynergies;
     static readonly Dictionary<PlayerClass, List<WeaponStatType>> _classWeaponStatSynergies = new()
     {
-        { PlayerClass.BloodKnight, Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.BloodKnightWeaponSynergies) },
-        { PlayerClass.DemonHunter, Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.DemonHunterWeaponSynergies) },
+        { PlayerClass.Luciferius, Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.LuciferiusWeaponSynergies) },
+        { PlayerClass.Valentius, Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.ValentiusWeaponSynergies) },
         { PlayerClass.VampireLord, Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.VampireLordWeaponSynergies) },
         { PlayerClass.ShadowBlade, Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.ShadowBladeWeaponSynergies) },
         { PlayerClass.ArcaneSorcerer, Configuration.ParseEnumsFromString<WeaponStatType>(ConfigService.ArcaneSorcererWeaponSynergies) },
@@ -229,8 +229,8 @@ internal static class ClassManager
     public static IReadOnlyDictionary<PlayerClass, List<BloodStatType>> ClassBloodStatSynergies => _classBloodStatSynergies;
     static readonly Dictionary<PlayerClass, List<BloodStatType>> _classBloodStatSynergies = new()
     {
-        { PlayerClass.BloodKnight, Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.BloodKnightBloodSynergies) },
-        { PlayerClass.DemonHunter, Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.DemonHunterBloodSynergies) },
+        { PlayerClass.Luciferius, Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.LuciferiusBloodSynergies) },
+        { PlayerClass.Valentius, Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.ValentiusBloodSynergies) },
         { PlayerClass.VampireLord, Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.VampireLordBloodSynergies) },
         { PlayerClass.ShadowBlade, Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.ShadowBladeBloodSynergies) },
         { PlayerClass.ArcaneSorcerer, Configuration.ParseEnumsFromString<BloodStatType>(ConfigService.ArcaneSorcererBloodSynergies) },

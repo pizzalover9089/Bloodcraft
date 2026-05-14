@@ -95,7 +95,7 @@ internal static class ClassCommands
                 }
                 else if (choice < 0 || choice > spells.Count)
                 {
-                    LocalizationService.HandleReply(ctx, $"Invalid spell, use '<color=white>.class lsp</color>' to see options.");
+                    LocalizationService.HandleReply(ctx, $"Invalid spell, use '<color=white>.class cs</color>' to see options.");
                     return;
                 }
 
@@ -146,7 +146,7 @@ internal static class ClassCommands
                 }
                 else if (choice < 0 || choice > spells.Count)
                 {
-                    LocalizationService.HandleReply(ctx, $"Invalid spell, use <color=white>'.class lsp'</color> to see options.");
+                    LocalizationService.HandleReply(ctx, $"Invalid spell, use <color=white>'.class cs'</color> to see options.");
                     return;
                 }
 
@@ -244,7 +244,7 @@ internal static class ClassCommands
         LocalizationService.HandleReply(ctx, $"Classes: {classTypes}");
     }
 
-    [Command(name: "listspells", shortHand: "lsp", adminOnly: false, usage: ".class lsp [Class]", description: "Shows spells that can be gained from class.")]
+    [Command(name: "spells", shortHand: "cs", adminOnly: false, usage: ".class cs [Class]", description: "Shows spells that can be gained from class.")]
     public static void ListClassSpellsCommand(ChatCommandContext ctx, string classType = "")
     {
         if (!_classes)
@@ -297,7 +297,7 @@ internal static class ClassCommands
         */
     }
 
-    [Command(name: "liststats", shortHand: "lst", adminOnly: false, usage: ".class lst [Class]", description: "List weapon and blood stat synergies for a class.")]
+    [Command(name: "liststats", shortHand: "lst", adminOnly: true, usage: ".class lst [Class]", description: "List weapon and blood stat synergies for a class.")]
     public static void ListClassStatsCommand(ChatCommandContext ctx, string classType = "")
     {
         if (!_classes)
@@ -347,6 +347,91 @@ internal static class ClassCommands
             }
         }
         */
+    }
+
+    [Command(name: "buffs", shortHand: "b", adminOnly: false, usage: ".class buff", description: "Mostrar buffs passivos da classe.")]
+    public static void ShowClassPassiveBuffCommand(ChatCommandContext ctx)
+    {
+        if (!_classes)
+        {
+            LocalizationService.HandleReply(ctx, "Classes não estão habilitadas.");
+            return;
+        }
+
+        Entity playerCharacter = ctx.Event.SenderCharacterEntity;
+        ulong steamId = ctx.Event.User.PlatformId;
+
+        if (!steamId.HasClass(out PlayerClass? playerClass) || !playerClass.HasValue)
+        {
+            LocalizationService.HandleReply(ctx, "Você ainda não selecionou uma classe! Use <color=white>'.class s [Classe]'</color> para selecionar uma.");
+            return;
+        }
+
+        LocalizationService.HandleReply(ctx, $"<color=green>Classe Atual:</color> {FormatClassName(playerClass.Value)}");
+        ReplyClassPassiveBuffs(ctx, playerClass.Value);
+
+        if (HasClassPassiveBuff(playerCharacter, playerClass.Value))
+        {
+            LocalizationService.HandleReply(ctx, $"<color=green>✓</color> Buff passivo está <color=yellow>ATIVO</color>");
+        }
+        else
+        {
+            LocalizationService.HandleReply(ctx, $"<color=red>✗</color> Buff passivo está <color=orange>INATIVO</color>");
+        }
+    }
+
+    [Command(name: "alternarpassivos", shortHand: "ab", adminOnly: false, usage: ".class ab", description: "Ativa/Desativa buffs passivos da classe.")]
+    public static void ToggleClassPassiveBuffsCommand(ChatCommandContext ctx)
+    {
+        if (!_classes)
+        {
+            LocalizationService.HandleReply(ctx, "Classes não estão habilitadas.");
+            return;
+        }
+
+        Entity playerCharacter = ctx.Event.SenderCharacterEntity;
+        ulong steamId = ctx.Event.User.PlatformId;
+
+        if (!steamId.HasClass(out PlayerClass? playerClass) || !playerClass.HasValue)
+        {
+            LocalizationService.HandleReply(ctx, "Você ainda não selecionou uma classe! Use <color=white>'.class s [Classe]'</color> para selecionar uma.");
+            return;
+        }
+
+        TogglePlayerBool(steamId, CLASS_BUFFS_KEY);
+        bool enabled = GetPlayerBool(steamId, CLASS_BUFFS_KEY);
+
+        if (enabled)
+        {
+            ApplyClassPassiveBuff(playerCharacter, playerClass.Value);
+            LocalizationService.HandleReply(ctx, "<color=green>✓</color> Buffs passivos ativados.");
+        }
+        else
+        {
+            RemoveClassPassiveBuff(playerCharacter, playerClass.Value);
+            LocalizationService.HandleReply(ctx, "<color=red>✗</color> Buffs passivos desativados.");
+        }
+    }
+
+    [Command(name: "atributos", shortHand: "atr", adminOnly: false, usage: ".class atr", description: "Mostrar atributos bônus da classe atual.")]
+    public static void ShowClassAttributesCommand(ChatCommandContext ctx)
+    {
+        if (!_classes)
+        {
+            LocalizationService.HandleReply(ctx, "Classes não estão habilitadas.");
+            return;
+        }
+
+        Entity playerCharacter = ctx.Event.SenderCharacterEntity;
+        ulong steamId = ctx.Event.User.PlatformId;
+
+        if (!steamId.HasClass(out PlayerClass? playerClass) || !playerClass.HasValue)
+        {
+            LocalizationService.HandleReply(ctx, "Você ainda não selecionou uma classe! Use <color=white>'.class s [Classe]'</color> para selecionar uma.");
+            return;
+        }
+
+        ClassAttributeManager.ReplyClassAttributes(ctx, playerClass.Value);
     }
 
     [Command(name: "lockshift", shortHand: "shift", adminOnly: false, usage: ".class shift", description: "Toggle shift spell.")]
